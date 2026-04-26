@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💖</title>
+<style>
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align:center;
+  background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+  color:#fff;
+  overflow:hidden;
+}
+.box {
+  margin-top: 80px;
+}
+input, button {
+  padding:10px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+}
+button {
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+.hidden { display:none; }
+
+/* hearts */
+.heart {
+  position:absolute;
+  color:#ff4d6d;
+  animation: float 5s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity:1;}
+  100% { transform: translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<div class="box" id="step1">
+  <h2>🔒 Enter Password</h2>
+  <input type="password" id="pass">
+  <br>
+  <button onclick="checkPass()">Open 💌</button>
+  <p id="error1"></p>
+</div>
+
+<div class="box hidden" id="step2">
+  <h2>💖 Unsa ko nimo ka love?</h2>
+  <input type="text" id="love">
+  <br>
+  <button onclick="checkLove()">Submit</button>
+  <p id="error2"></p>
+</div>
+
+<div class="box hidden" id="step3">
+  <h2>💌 Letter</h2>
+  <p>
+    Salamat sa imong gugma ug pasensya.<br><br>
+    Dili ko perfect, pero ikaw akong pahulay.<br><br>
+    Sa tanang adlaw, ikaw akong pinili…<br>
+    ug sa tanang ugma, ikaw gihapon akong pili-on. 💖<br><br>
+    You are my safe place and my favorite person.
+  </p>
+  <button onclick="nextStep()">Proceed 💫</button>
+</div>
+
+<div class="box hidden" id="step4">
+  <h1>🎉 Happy Monthsarry to us! 💖</h1>
+  <p>I love you so much 💫</p>
+</div>
+
+<script>
+function checkPass() {
+  let pass = document.getElementById("pass").value;
+  if(pass === "092717") {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+    document.getElementById("music").play();
+  } else {
+    document.getElementById("error1").innerText = "Wrong password 😢";
+  }
+}
+
+function checkLove() {
+  let love = document.getElementById("love").value;
+  if(love === "100%") {
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+    hearts();
+  } else {
+    document.getElementById("error2").innerText = "Hmm… dili pa enough 😢";
+  }
+}
+
+function nextStep() {
+  document.getElementById("step3").classList.add("hidden");
+  document.getElementById("step4").classList.remove("hidden");
+  fireworks();
+}
+
+/* floating hearts */
+function hearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  },300);
+}
+
+/* simple fireworks */
+function fireworks() {
+  for(let i=0;i<50;i++){
+    let spark = document.createElement("div");
+    spark.innerHTML = "✨";
+    spark.style.position="absolute";
+    spark.style.left = Math.random()*100+"vw";
+    spark.style.top = Math.random()*100+"vh";
+    spark.style.fontSize="20px";
+    document.body.appendChild(spark);
+    setTimeout(()=>spark.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>
